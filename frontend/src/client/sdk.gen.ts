@@ -3,7 +3,7 @@
 import type { CancelablePromise } from './core/CancelablePromise';
 import { OpenAPI } from './core/OpenAPI';
 import { request as __request } from './core/request';
-import type { ItemsReadItemsData, ItemsReadItemsResponse, ItemsCreateItemData, ItemsCreateItemResponse, ItemsReadItemData, ItemsReadItemResponse, ItemsUpdateItemData, ItemsUpdateItemResponse, ItemsDeleteItemData, ItemsDeleteItemResponse, LoginLoginAccessTokenData, LoginLoginAccessTokenResponse, LoginTestTokenResponse, LoginRecoverPasswordData, LoginRecoverPasswordResponse, LoginResetPasswordData, LoginResetPasswordResponse, LoginRecoverPasswordHtmlContentData, LoginRecoverPasswordHtmlContentResponse, PrivateCreateUserData, PrivateCreateUserResponse, UsersReadUsersData, UsersReadUsersResponse, UsersCreateUserData, UsersCreateUserResponse, UsersReadUserMeResponse, UsersDeleteUserMeResponse, UsersUpdateUserMeData, UsersUpdateUserMeResponse, UsersUpdatePasswordMeData, UsersUpdatePasswordMeResponse, UsersRegisterUserData, UsersRegisterUserResponse, UsersReadUserByIdData, UsersReadUserByIdResponse, UsersUpdateUserData, UsersUpdateUserResponse, UsersDeleteUserData, UsersDeleteUserResponse, UtilsTestEmailData, UtilsTestEmailResponse, UtilsHealthCheckResponse } from './types.gen';
+import type { ItemsReadItemsData, ItemsReadItemsResponse, ItemsCreateItemData, ItemsCreateItemResponse, ItemsReadItemData, ItemsReadItemResponse, ItemsUpdateItemData, ItemsUpdateItemResponse, ItemsDeleteItemData, ItemsDeleteItemResponse, LoginLoginAccessTokenData, LoginLoginAccessTokenResponse, LoginTestTokenResponse, LoginRecoverPasswordData, LoginRecoverPasswordResponse, LoginResetPasswordData, LoginResetPasswordResponse, LoginRecoverPasswordHtmlContentData, LoginRecoverPasswordHtmlContentResponse, PrivateCreateUserData, PrivateCreateUserResponse, UseCasesPortfolioSummaryResponse, UseCasesReadUseCasesData, UseCasesReadUseCasesResponse, UseCasesCreateUseCaseData, UseCasesCreateUseCaseResponse, UseCasesReadUseCaseData, UseCasesReadUseCaseResponse, UseCasesUpdateUseCaseData, UseCasesUpdateUseCaseResponse, UseCasesDeleteUseCaseData, UseCasesDeleteUseCaseResponse, UseCasesScoreUseCaseEndpointData, UseCasesScoreUseCaseEndpointResponse, UsersReadUsersData, UsersReadUsersResponse, UsersCreateUserData, UsersCreateUserResponse, UsersReadUserMeResponse, UsersDeleteUserMeResponse, UsersUpdateUserMeData, UsersUpdateUserMeResponse, UsersUpdatePasswordMeData, UsersUpdatePasswordMeResponse, UsersRegisterUserData, UsersRegisterUserResponse, UsersReadUserByIdData, UsersReadUserByIdResponse, UsersUpdateUserData, UsersUpdateUserResponse, UsersDeleteUserData, UsersDeleteUserResponse, UtilsTestEmailData, UtilsTestEmailResponse, UtilsHealthCheckResponse } from './types.gen';
 
 export class ItemsService {
     /**
@@ -228,6 +228,153 @@ export class PrivateService {
             url: '/api/v1/private/users/',
             body: data.requestBody,
             mediaType: 'application/json',
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+}
+
+export class UseCasesService {
+    /**
+     * Portfolio Summary
+     * Get portfolio summary statistics.
+     * @returns unknown Successful Response
+     * @throws ApiError
+     */
+    public static portfolioSummary(): CancelablePromise<UseCasesPortfolioSummaryResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/use-cases/portfolio/summary'
+        });
+    }
+    
+    /**
+     * Read Use Cases
+     * Retrieve use cases.
+     * @param data The data for the request.
+     * @param data.skip
+     * @param data.limit
+     * @param data.status
+     * @returns UseCasesPublic Successful Response
+     * @throws ApiError
+     */
+    public static readUseCases(data: UseCasesReadUseCasesData = {}): CancelablePromise<UseCasesReadUseCasesResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/use-cases/',
+            query: {
+                skip: data.skip,
+                limit: data.limit,
+                status: data.status
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Create Use Case
+     * Create a new use case (saved as draft).
+     * @param data The data for the request.
+     * @param data.requestBody
+     * @returns UseCasePublic Successful Response
+     * @throws ApiError
+     */
+    public static createUseCase(data: UseCasesCreateUseCaseData): CancelablePromise<UseCasesCreateUseCaseResponse> {
+        return __request(OpenAPI, {
+            method: 'POST',
+            url: '/api/v1/use-cases/',
+            body: data.requestBody,
+            mediaType: 'application/json',
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Read Use Case
+     * Get a use case by ID.
+     * @param data The data for the request.
+     * @param data.id
+     * @returns UseCasePublic Successful Response
+     * @throws ApiError
+     */
+    public static readUseCase(data: UseCasesReadUseCaseData): CancelablePromise<UseCasesReadUseCaseResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/use-cases/{id}',
+            path: {
+                id: data.id
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Update Use Case
+     * Update a use case.
+     * @param data The data for the request.
+     * @param data.id
+     * @param data.requestBody
+     * @returns UseCasePublic Successful Response
+     * @throws ApiError
+     */
+    public static updateUseCase(data: UseCasesUpdateUseCaseData): CancelablePromise<UseCasesUpdateUseCaseResponse> {
+        return __request(OpenAPI, {
+            method: 'PATCH',
+            url: '/api/v1/use-cases/{id}',
+            path: {
+                id: data.id
+            },
+            body: data.requestBody,
+            mediaType: 'application/json',
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Delete Use Case
+     * Delete a use case.
+     * @param data The data for the request.
+     * @param data.id
+     * @returns Message Successful Response
+     * @throws ApiError
+     */
+    public static deleteUseCase(data: UseCasesDeleteUseCaseData): CancelablePromise<UseCasesDeleteUseCaseResponse> {
+        return __request(OpenAPI, {
+            method: 'DELETE',
+            url: '/api/v1/use-cases/{id}',
+            path: {
+                id: data.id
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Score Use Case Endpoint
+     * Score a use case and update its recommendation.
+     * @param data The data for the request.
+     * @param data.id
+     * @returns UseCaseScoreResult Successful Response
+     * @throws ApiError
+     */
+    public static scoreUseCaseEndpoint(data: UseCasesScoreUseCaseEndpointData): CancelablePromise<UseCasesScoreUseCaseEndpointResponse> {
+        return __request(OpenAPI, {
+            method: 'POST',
+            url: '/api/v1/use-cases/{id}/score',
+            path: {
+                id: data.id
+            },
             errors: {
                 422: 'Validation Error'
             }
