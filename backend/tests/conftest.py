@@ -7,21 +7,24 @@ from sqlmodel import Session, delete
 from app.core.config import settings
 from app.core.db import engine, init_db
 from app.main import app
-from app.models import Item, User
+from app.models import Item, UseCase, User
 from tests.utils.user import authentication_token_from_email
 from tests.utils.utils import get_superuser_token_headers
 
 
 @pytest.fixture(scope="session", autouse=True)
-def db() -> Generator[Session, None, None]:
-    with Session(engine) as session:
-        init_db(session)
-        yield session
-        statement = delete(Item)
-        session.execute(statement)
-        statement = delete(User)
-        session.execute(statement)
-        session.commit()
+def db() -> Generator[Session | None, None, None]:
+    try:
+        with Session(engine) as session:
+            init_db(session)
+            yield session
+            session.execute(delete(UseCase))
+            session.execute(delete(Item))
+            session.execute(delete(User))
+            session.commit()
+    except Exception:
+        # No database available; unit tests that don't require a DB can still run.
+        yield None
 
 
 @pytest.fixture(scope="module")

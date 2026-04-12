@@ -1,3 +1,4 @@
+import enum
 import uuid
 from datetime import datetime, timezone
 
@@ -54,6 +55,7 @@ class User(UserBase, table=True):
         sa_type=DateTime(timezone=True),  # type: ignore
     )
     items: list["Item"] = Relationship(back_populates="owner", cascade_delete=True)
+    use_cases: list["UseCase"] = Relationship(back_populates="owner", cascade_delete=True)
 
 
 # Properties to return via API, id is always required
@@ -127,3 +129,112 @@ class TokenPayload(SQLModel):
 class NewPassword(SQLModel):
     token: str
     new_password: str = Field(min_length=8, max_length=128)
+
+
+# ---- UseCase enums ----
+
+class UseCaseStatus(str, enum.Enum):
+    draft = "draft"
+    submitted = "submitted"
+    under_review = "under_review"
+    pilot = "pilot"
+    incubating = "incubating"
+    deferred = "deferred"
+    archived = "archived"
+
+
+class Recommendation(str, enum.Enum):
+    pilot = "pilot"
+    incubate = "incubate"
+    defer = "defer"
+
+
+# ---- UseCase models ----
+
+class UseCaseBase(SQLModel):
+    title: str = Field(min_length=1, max_length=255)
+    business_problem: str | None = Field(default=None, max_length=2000)
+    proposed_solution: str | None = Field(default=None, max_length=2000)
+    business_unit: str | None = Field(default=None, max_length=255)
+    domain: str | None = Field(default=None, max_length=255)
+    sponsor: str | None = Field(default=None, max_length=255)
+    intended_users: str | None = Field(default=None, max_length=500)
+    expected_outcomes: str | None = Field(default=None, max_length=1000)
+    known_dependencies: str | None = Field(default=None, max_length=1000)
+    data_needed: str | None = Field(default=None, max_length=1000)
+    timeline_urgency: str | None = Field(default=None, max_length=255)
+    # Evaluation inputs (1-5 scores set by submitter)
+    feasibility_score: int | None = Field(default=None, ge=1, le=5)
+    value_score: int | None = Field(default=None, ge=1, le=5)
+    data_readiness_score: int | None = Field(default=None, ge=1, le=5)
+    risk_score: int | None = Field(default=None, ge=1, le=5)
+    strategic_fit_score: int | None = Field(default=None, ge=1, le=5)
+
+
+class UseCaseCreate(UseCaseBase):
+    pass
+
+
+class UseCaseUpdate(SQLModel):
+    title: str | None = Field(default=None, min_length=1, max_length=255)
+    business_problem: str | None = Field(default=None, max_length=2000)
+    proposed_solution: str | None = Field(default=None, max_length=2000)
+    business_unit: str | None = Field(default=None, max_length=255)
+    domain: str | None = Field(default=None, max_length=255)
+    sponsor: str | None = Field(default=None, max_length=255)
+    intended_users: str | None = Field(default=None, max_length=500)
+    expected_outcomes: str | None = Field(default=None, max_length=1000)
+    known_dependencies: str | None = Field(default=None, max_length=1000)
+    data_needed: str | None = Field(default=None, max_length=1000)
+    timeline_urgency: str | None = Field(default=None, max_length=255)
+    feasibility_score: int | None = Field(default=None, ge=1, le=5)
+    value_score: int | None = Field(default=None, ge=1, le=5)
+    data_readiness_score: int | None = Field(default=None, ge=1, le=5)
+    risk_score: int | None = Field(default=None, ge=1, le=5)
+    strategic_fit_score: int | None = Field(default=None, ge=1, le=5)
+    status: UseCaseStatus | None = None
+
+
+class UseCase(UseCaseBase, table=True):
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    owner_id: uuid.UUID = Field(foreign_key="user.id", nullable=False, ondelete="CASCADE")
+    owner: User | None = Relationship(back_populates="use_cases")
+    status: UseCaseStatus = Field(default=UseCaseStatus.draft)
+    recommendation: Recommendation | None = Field(default=None)
+    total_score: float | None = Field(default=None)
+    score_rationale: str | None = Field(default=None, max_length=2000)
+    created_at: datetime | None = Field(
+        default_factory=get_datetime_utc,
+        sa_type=DateTime(timezone=True),
+    )
+    updated_at: datetime | None = Field(
+        default_factory=get_datetime_utc,
+        sa_type=DateTime(timezone=True),
+    )
+
+
+class UseCasePublic(UseCaseBase):
+    id: uuid.UUID
+    owner_id: uuid.UUID
+    status: UseCaseStatus
+    recommendation: Recommendation | None = None
+    total_score: float | None = None
+    score_rationale: str | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
+
+
+class UseCasesPublic(SQLModel):
+    data: list[UseCasePublic]
+    count: int
+
+
+class UseCaseScoreResult(SQLModel):
+    use_case_id: uuid.UUID
+    total_score: float
+    recommendation: Recommendation
+    rationale: str
+    dimension_scores: dict[str, float]
+    blockers: list[str]
+    strengths: list[str]
+    next_actions: list[str]
