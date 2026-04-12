@@ -7,7 +7,7 @@ export const Route = createFileRoute("/_layout/")({
   head: () => ({
     meta: [
       {
-        title: "Dashboard - FastAPI Template",
+        title: "Dashboard - AI Use Case Prioritization Engine",
       },
     ],
   }),
@@ -17,15 +17,21 @@ function Dashboard() {
   const { user: currentUser } = useAuth()
 
   return (
-    <div>
+    <div className="flex flex-col gap-4">
       <div>
         <h1 className="text-2xl truncate max-w-sm">
           Hi, {currentUser?.full_name || currentUser?.email} 👋
         </h1>
         <p className="text-muted-foreground">
-          Welcome back, nice to see you again!!!
+          Welcome to the AI Use Case Prioritization Engine
         </p>
       </div>
+      <p className="text-sm text-muted-foreground max-w-prose">
+        Submit AI use case ideas, score them across key dimensions—value,
+        feasibility, data readiness, risk, and strategic fit—and receive
+        data-driven prioritization recommendations to focus your AI investments
+        where they matter most.
+      </p>
     </div>
   )
 }

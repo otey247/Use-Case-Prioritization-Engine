@@ -251,6 +251,12 @@ export const PrivateUserCreateSchema = {
     title: 'PrivateUserCreate'
 } as const;
 
+export const RecommendationSchema = {
+    type: 'string',
+    enum: ['pilot', 'incubate', 'defer'],
+    title: 'Recommendation'
+} as const;
+
 export const TokenSchema = {
     properties: {
         access_token: {
@@ -286,6 +292,804 @@ export const UpdatePasswordSchema = {
     type: 'object',
     required: ['current_password', 'new_password'],
     title: 'UpdatePassword'
+} as const;
+
+export const UseCaseCreateSchema = {
+    properties: {
+        title: {
+            type: 'string',
+            maxLength: 255,
+            minLength: 1,
+            title: 'Title'
+        },
+        business_problem: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 2000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Business Problem'
+        },
+        proposed_solution: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 2000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Proposed Solution'
+        },
+        business_unit: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Business Unit'
+        },
+        domain: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Domain'
+        },
+        sponsor: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Sponsor'
+        },
+        intended_users: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 500
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Intended Users'
+        },
+        expected_outcomes: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 1000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Expected Outcomes'
+        },
+        known_dependencies: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 1000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Known Dependencies'
+        },
+        data_needed: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 1000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Data Needed'
+        },
+        timeline_urgency: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Timeline Urgency'
+        },
+        feasibility_score: {
+            anyOf: [
+                {
+                    type: 'integer',
+                    maximum: 5,
+                    minimum: 1
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Feasibility Score'
+        },
+        value_score: {
+            anyOf: [
+                {
+                    type: 'integer',
+                    maximum: 5,
+                    minimum: 1
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Value Score'
+        },
+        data_readiness_score: {
+            anyOf: [
+                {
+                    type: 'integer',
+                    maximum: 5,
+                    minimum: 1
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Data Readiness Score'
+        },
+        risk_score: {
+            anyOf: [
+                {
+                    type: 'integer',
+                    maximum: 5,
+                    minimum: 1
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Risk Score'
+        },
+        strategic_fit_score: {
+            anyOf: [
+                {
+                    type: 'integer',
+                    maximum: 5,
+                    minimum: 1
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Strategic Fit Score'
+        }
+    },
+    type: 'object',
+    required: ['title'],
+    title: 'UseCaseCreate'
+} as const;
+
+export const UseCasePublicSchema = {
+    properties: {
+        title: {
+            type: 'string',
+            maxLength: 255,
+            minLength: 1,
+            title: 'Title'
+        },
+        business_problem: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 2000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Business Problem'
+        },
+        proposed_solution: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 2000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Proposed Solution'
+        },
+        business_unit: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Business Unit'
+        },
+        domain: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Domain'
+        },
+        sponsor: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Sponsor'
+        },
+        intended_users: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 500
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Intended Users'
+        },
+        expected_outcomes: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 1000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Expected Outcomes'
+        },
+        known_dependencies: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 1000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Known Dependencies'
+        },
+        data_needed: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 1000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Data Needed'
+        },
+        timeline_urgency: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Timeline Urgency'
+        },
+        feasibility_score: {
+            anyOf: [
+                {
+                    type: 'integer',
+                    maximum: 5,
+                    minimum: 1
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Feasibility Score'
+        },
+        value_score: {
+            anyOf: [
+                {
+                    type: 'integer',
+                    maximum: 5,
+                    minimum: 1
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Value Score'
+        },
+        data_readiness_score: {
+            anyOf: [
+                {
+                    type: 'integer',
+                    maximum: 5,
+                    minimum: 1
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Data Readiness Score'
+        },
+        risk_score: {
+            anyOf: [
+                {
+                    type: 'integer',
+                    maximum: 5,
+                    minimum: 1
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Risk Score'
+        },
+        strategic_fit_score: {
+            anyOf: [
+                {
+                    type: 'integer',
+                    maximum: 5,
+                    minimum: 1
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Strategic Fit Score'
+        },
+        id: {
+            type: 'string',
+            format: 'uuid',
+            title: 'Id'
+        },
+        owner_id: {
+            type: 'string',
+            format: 'uuid',
+            title: 'Owner Id'
+        },
+        status: {
+            '$ref': '#/components/schemas/UseCaseStatus'
+        },
+        recommendation: {
+            anyOf: [
+                {
+                    '$ref': '#/components/schemas/Recommendation'
+                },
+                {
+                    type: 'null'
+                }
+            ]
+        },
+        total_score: {
+            anyOf: [
+                {
+                    type: 'number'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Total Score'
+        },
+        score_rationale: {
+            anyOf: [
+                {
+                    type: 'string'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Score Rationale'
+        },
+        created_at: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date-time'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Created At'
+        },
+        updated_at: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date-time'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Updated At'
+        }
+    },
+    type: 'object',
+    required: ['title', 'id', 'owner_id', 'status'],
+    title: 'UseCasePublic'
+} as const;
+
+export const UseCaseScoreResultSchema = {
+    properties: {
+        use_case_id: {
+            type: 'string',
+            format: 'uuid',
+            title: 'Use Case Id'
+        },
+        total_score: {
+            type: 'number',
+            title: 'Total Score'
+        },
+        recommendation: {
+            '$ref': '#/components/schemas/Recommendation'
+        },
+        rationale: {
+            type: 'string',
+            title: 'Rationale'
+        },
+        dimension_scores: {
+            additionalProperties: {
+                type: 'number'
+            },
+            type: 'object',
+            title: 'Dimension Scores'
+        },
+        blockers: {
+            items: {
+                type: 'string'
+            },
+            type: 'array',
+            title: 'Blockers'
+        },
+        strengths: {
+            items: {
+                type: 'string'
+            },
+            type: 'array',
+            title: 'Strengths'
+        },
+        next_actions: {
+            items: {
+                type: 'string'
+            },
+            type: 'array',
+            title: 'Next Actions'
+        }
+    },
+    type: 'object',
+    required: ['use_case_id', 'total_score', 'recommendation', 'rationale', 'dimension_scores', 'blockers', 'strengths', 'next_actions'],
+    title: 'UseCaseScoreResult'
+} as const;
+
+export const UseCaseStatusSchema = {
+    type: 'string',
+    enum: ['draft', 'submitted', 'under_review', 'pilot', 'incubating', 'deferred', 'archived'],
+    title: 'UseCaseStatus'
+} as const;
+
+export const UseCaseUpdateSchema = {
+    properties: {
+        title: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255,
+                    minLength: 1
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Title'
+        },
+        business_problem: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 2000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Business Problem'
+        },
+        proposed_solution: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 2000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Proposed Solution'
+        },
+        business_unit: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Business Unit'
+        },
+        domain: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Domain'
+        },
+        sponsor: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Sponsor'
+        },
+        intended_users: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 500
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Intended Users'
+        },
+        expected_outcomes: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 1000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Expected Outcomes'
+        },
+        known_dependencies: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 1000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Known Dependencies'
+        },
+        data_needed: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 1000
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Data Needed'
+        },
+        timeline_urgency: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Timeline Urgency'
+        },
+        feasibility_score: {
+            anyOf: [
+                {
+                    type: 'integer',
+                    maximum: 5,
+                    minimum: 1
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Feasibility Score'
+        },
+        value_score: {
+            anyOf: [
+                {
+                    type: 'integer',
+                    maximum: 5,
+                    minimum: 1
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Value Score'
+        },
+        data_readiness_score: {
+            anyOf: [
+                {
+                    type: 'integer',
+                    maximum: 5,
+                    minimum: 1
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Data Readiness Score'
+        },
+        risk_score: {
+            anyOf: [
+                {
+                    type: 'integer',
+                    maximum: 5,
+                    minimum: 1
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Risk Score'
+        },
+        strategic_fit_score: {
+            anyOf: [
+                {
+                    type: 'integer',
+                    maximum: 5,
+                    minimum: 1
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Strategic Fit Score'
+        },
+        status: {
+            anyOf: [
+                {
+                    '$ref': '#/components/schemas/UseCaseStatus'
+                },
+                {
+                    type: 'null'
+                }
+            ]
+        }
+    },
+    type: 'object',
+    title: 'UseCaseUpdate'
+} as const;
+
+export const UseCasesPortfolioSummarySchema = {
+    properties: {
+        total: {
+            type: 'integer',
+            title: 'Total'
+        },
+        pilot: {
+            type: 'integer',
+            title: 'Pilot'
+        },
+        incubate: {
+            type: 'integer',
+            title: 'Incubate'
+        },
+        defer: {
+            type: 'integer',
+            title: 'Defer'
+        },
+        unscored: {
+            type: 'integer',
+            title: 'Unscored'
+        },
+        average_score: {
+            anyOf: [
+                {
+                    type: 'number'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Average Score'
+        }
+    },
+    type: 'object',
+    required: ['total', 'pilot', 'incubate', 'defer', 'unscored'],
+    title: 'UseCasesPortfolioSummary'
+} as const;
+
+export const UseCasesPublicSchema = {
+    properties: {
+        data: {
+            items: {
+                '$ref': '#/components/schemas/UseCasePublic'
+            },
+            type: 'array',
+            title: 'Data'
+        },
+        count: {
+            type: 'integer',
+            title: 'Count'
+        }
+    },
+    type: 'object',
+    required: ['data', 'count'],
+    title: 'UseCasesPublic'
 } as const;
 
 export const UserCreateSchema = {

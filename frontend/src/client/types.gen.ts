@@ -52,6 +52,8 @@ export type PrivateUserCreate = {
     is_verified?: boolean;
 };
 
+export type Recommendation = 'pilot' | 'incubate' | 'defer';
+
 export type Token = {
     access_token: string;
     token_type?: string;
@@ -60,6 +62,101 @@ export type Token = {
 export type UpdatePassword = {
     current_password: string;
     new_password: string;
+};
+
+export type UseCaseCreate = {
+    title: string;
+    business_problem?: (string | null);
+    proposed_solution?: (string | null);
+    business_unit?: (string | null);
+    domain?: (string | null);
+    sponsor?: (string | null);
+    intended_users?: (string | null);
+    expected_outcomes?: (string | null);
+    known_dependencies?: (string | null);
+    data_needed?: (string | null);
+    timeline_urgency?: (string | null);
+    feasibility_score?: (number | null);
+    value_score?: (number | null);
+    data_readiness_score?: (number | null);
+    risk_score?: (number | null);
+    strategic_fit_score?: (number | null);
+};
+
+export type UseCasePublic = {
+    title: string;
+    business_problem?: (string | null);
+    proposed_solution?: (string | null);
+    business_unit?: (string | null);
+    domain?: (string | null);
+    sponsor?: (string | null);
+    intended_users?: (string | null);
+    expected_outcomes?: (string | null);
+    known_dependencies?: (string | null);
+    data_needed?: (string | null);
+    timeline_urgency?: (string | null);
+    feasibility_score?: (number | null);
+    value_score?: (number | null);
+    data_readiness_score?: (number | null);
+    risk_score?: (number | null);
+    strategic_fit_score?: (number | null);
+    id: string;
+    owner_id: string;
+    status: UseCaseStatus;
+    recommendation?: (Recommendation | null);
+    total_score?: (number | null);
+    score_rationale?: (string | null);
+    created_at?: (string | null);
+    updated_at?: (string | null);
+};
+
+export type UseCaseScoreResult = {
+    use_case_id: string;
+    total_score: number;
+    recommendation: Recommendation;
+    rationale: string;
+    dimension_scores: {
+        [key: string]: (number);
+    };
+    blockers: Array<(string)>;
+    strengths: Array<(string)>;
+    next_actions: Array<(string)>;
+};
+
+export type UseCasesPortfolioSummary = {
+    total: number;
+    pilot: number;
+    incubate: number;
+    defer: number;
+    unscored: number;
+    average_score?: (number | null);
+};
+
+export type UseCasesPublic = {
+    data: Array<UseCasePublic>;
+    count: number;
+};
+
+export type UseCaseStatus = 'draft' | 'submitted' | 'under_review' | 'pilot' | 'incubating' | 'deferred' | 'archived';
+
+export type UseCaseUpdate = {
+    title?: (string | null);
+    business_problem?: (string | null);
+    proposed_solution?: (string | null);
+    business_unit?: (string | null);
+    domain?: (string | null);
+    sponsor?: (string | null);
+    intended_users?: (string | null);
+    expected_outcomes?: (string | null);
+    known_dependencies?: (string | null);
+    data_needed?: (string | null);
+    timeline_urgency?: (string | null);
+    feasibility_score?: (number | null);
+    value_score?: (number | null);
+    data_readiness_score?: (number | null);
+    risk_score?: (number | null);
+    strategic_fit_score?: (number | null);
+    status?: (UseCaseStatus | null);
 };
 
 export type UserCreate = {
@@ -176,6 +273,47 @@ export type PrivateCreateUserData = {
 };
 
 export type PrivateCreateUserResponse = (UserPublic);
+
+export type UseCasesPortfolioSummaryResponse = (UseCasesPortfolioSummary);
+
+export type UseCasesReadUseCasesData = {
+    limit?: number;
+    skip?: number;
+    status?: (UseCaseStatus | null);
+};
+
+export type UseCasesReadUseCasesResponse = (UseCasesPublic);
+
+export type UseCasesCreateUseCaseData = {
+    requestBody: UseCaseCreate;
+};
+
+export type UseCasesCreateUseCaseResponse = (UseCasePublic);
+
+export type UseCasesReadUseCaseData = {
+    id: string;
+};
+
+export type UseCasesReadUseCaseResponse = (UseCasePublic);
+
+export type UseCasesUpdateUseCaseData = {
+    id: string;
+    requestBody: UseCaseUpdate;
+};
+
+export type UseCasesUpdateUseCaseResponse = (UseCasePublic);
+
+export type UseCasesDeleteUseCaseData = {
+    id: string;
+};
+
+export type UseCasesDeleteUseCaseResponse = (Message);
+
+export type UseCasesScoreUseCaseEndpointData = {
+    id: string;
+};
+
+export type UseCasesScoreUseCaseEndpointResponse = (UseCaseScoreResult);
 
 export type UsersReadUsersData = {
     limit?: number;

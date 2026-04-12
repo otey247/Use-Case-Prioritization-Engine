@@ -1,10 +1,11 @@
 import uuid
+from datetime import datetime, timezone
 from typing import Any
 
 from sqlmodel import Session, select
 
 from app.core.security import get_password_hash, verify_password
-from app.models import Item, ItemCreate, User, UserCreate, UserUpdate
+from app.models import Item, ItemCreate, UseCase, UseCaseCreate, UseCaseUpdate, User, UserCreate, UserUpdate
 
 
 def create_user(*, session: Session, user_create: UserCreate) -> User:
@@ -66,3 +67,21 @@ def create_item(*, session: Session, item_in: ItemCreate, owner_id: uuid.UUID) -
     session.commit()
     session.refresh(db_item)
     return db_item
+
+
+def create_use_case(*, session: Session, use_case_in: UseCaseCreate, owner_id: uuid.UUID) -> UseCase:
+    db_use_case = UseCase.model_validate(use_case_in, update={"owner_id": owner_id})
+    session.add(db_use_case)
+    session.commit()
+    session.refresh(db_use_case)
+    return db_use_case
+
+
+def update_use_case(*, session: Session, db_use_case: UseCase, use_case_in: UseCaseUpdate) -> UseCase:
+    use_case_data = use_case_in.model_dump(exclude_unset=True)
+    db_use_case.sqlmodel_update(use_case_data)
+    db_use_case.updated_at = datetime.now(timezone.utc)
+    session.add(db_use_case)
+    session.commit()
+    session.refresh(db_use_case)
+    return db_use_case
