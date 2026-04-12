@@ -15,8 +15,8 @@ import { Route as RecoverPasswordRouteImport } from './routes/recover-password'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LayoutRouteImport } from './routes/_layout'
 import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
-import { Route as LayoutSettingsRouteImport } from './routes/_layout/settings'
 import { Route as LayoutUseCasesRouteImport } from './routes/_layout/use-cases'
+import { Route as LayoutSettingsRouteImport } from './routes/_layout/settings'
 import { Route as LayoutItemsRouteImport } from './routes/_layout/items'
 import { Route as LayoutAdminRouteImport } from './routes/_layout/admin'
 
@@ -49,14 +49,14 @@ const LayoutIndexRoute = LayoutIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LayoutRoute,
 } as any)
-const LayoutSettingsRoute = LayoutSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => LayoutRoute,
-} as any)
 const LayoutUseCasesRoute = LayoutUseCasesRouteImport.update({
   id: '/use-cases',
   path: '/use-cases',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutSettingsRoute = LayoutSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => LayoutRoute,
 } as any)
 const LayoutItemsRoute = LayoutItemsRouteImport.update({
@@ -71,15 +71,15 @@ const LayoutAdminRoute = LayoutAdminRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/': typeof LayoutIndexRoute
   '/login': typeof LoginRoute
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/admin': typeof LayoutAdminRoute
   '/items': typeof LayoutItemsRoute
-  '/use-cases': typeof LayoutUseCasesRoute
   '/settings': typeof LayoutSettingsRoute
-  '/': typeof LayoutIndexRoute
+  '/use-cases': typeof LayoutUseCasesRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
@@ -88,8 +88,8 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/admin': typeof LayoutAdminRoute
   '/items': typeof LayoutItemsRoute
-  '/use-cases': typeof LayoutUseCasesRoute
   '/settings': typeof LayoutSettingsRoute
+  '/use-cases': typeof LayoutUseCasesRoute
   '/': typeof LayoutIndexRoute
 }
 export interface FileRoutesById {
@@ -101,22 +101,22 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/_layout/admin': typeof LayoutAdminRoute
   '/_layout/items': typeof LayoutItemsRoute
-  '/_layout/use-cases': typeof LayoutUseCasesRoute
   '/_layout/settings': typeof LayoutSettingsRoute
+  '/_layout/use-cases': typeof LayoutUseCasesRoute
   '/_layout/': typeof LayoutIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/'
     | '/login'
     | '/recover-password'
     | '/reset-password'
     | '/signup'
     | '/admin'
     | '/items'
-    | '/use-cases'
     | '/settings'
-    | '/'
+    | '/use-cases'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
@@ -125,8 +125,8 @@ export interface FileRouteTypes {
     | '/signup'
     | '/admin'
     | '/items'
-    | '/use-cases'
     | '/settings'
+    | '/use-cases'
     | '/'
   id:
     | '__root__'
@@ -137,8 +137,8 @@ export interface FileRouteTypes {
     | '/signup'
     | '/_layout/admin'
     | '/_layout/items'
-    | '/_layout/use-cases'
     | '/_layout/settings'
+    | '/_layout/use-cases'
     | '/_layout/'
   fileRoutesById: FileRoutesById
 }
@@ -183,7 +183,7 @@ declare module '@tanstack/react-router' {
     '/_layout': {
       id: '/_layout'
       path: ''
-      fullPath: ''
+      fullPath: '/'
       preLoaderRoute: typeof LayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
@@ -194,18 +194,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutIndexRouteImport
       parentRoute: typeof LayoutRoute
     }
-    '/_layout/settings': {
-      id: '/_layout/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof LayoutSettingsRouteImport
-      parentRoute: typeof LayoutRoute
-    }
     '/_layout/use-cases': {
       id: '/_layout/use-cases'
       path: '/use-cases'
       fullPath: '/use-cases'
       preLoaderRoute: typeof LayoutUseCasesRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/settings': {
+      id: '/_layout/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof LayoutSettingsRouteImport
       parentRoute: typeof LayoutRoute
     }
     '/_layout/items': {
@@ -228,16 +228,16 @@ declare module '@tanstack/react-router' {
 interface LayoutRouteChildren {
   LayoutAdminRoute: typeof LayoutAdminRoute
   LayoutItemsRoute: typeof LayoutItemsRoute
-  LayoutUseCasesRoute: typeof LayoutUseCasesRoute
   LayoutSettingsRoute: typeof LayoutSettingsRoute
+  LayoutUseCasesRoute: typeof LayoutUseCasesRoute
   LayoutIndexRoute: typeof LayoutIndexRoute
 }
 
 const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutAdminRoute: LayoutAdminRoute,
   LayoutItemsRoute: LayoutItemsRoute,
-  LayoutUseCasesRoute: LayoutUseCasesRoute,
   LayoutSettingsRoute: LayoutSettingsRoute,
+  LayoutUseCasesRoute: LayoutUseCasesRoute,
   LayoutIndexRoute: LayoutIndexRoute,
 }
 

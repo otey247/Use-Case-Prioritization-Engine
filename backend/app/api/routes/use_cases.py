@@ -3,15 +3,18 @@ from datetime import datetime, timezone
 from typing import Any
 
 from fastapi import APIRouter, HTTPException
+from sqlalchemy import case
 from sqlmodel import col, func, select
 
 from app.api.deps import CurrentUser, SessionDep
 from app.models import (
     Message,
+    Recommendation,
     UseCase,
     UseCaseCreate,
     UseCasePublic,
     UseCasesPublic,
+    UseCasesPortfolioSummary,
     UseCaseScoreResult,
     UseCaseStatus,
     UseCaseUpdate,
@@ -21,33 +24,38 @@ from app.scoring import score_use_case
 router = APIRouter(prefix="/use-cases", tags=["use-cases"])
 
 
-@router.get("/portfolio/summary", response_model=dict)
-def portfolio_summary(session: SessionDep, current_user: CurrentUser) -> Any:
+@router.get("/portfolio/summary", response_model=UseCasesPortfolioSummary)
+def portfolio_summary(
+    session: SessionDep, current_user: CurrentUser
+) -> UseCasesPortfolioSummary:
     """Get portfolio summary statistics."""
-    if current_user.is_superuser:
-        stmt = select(UseCase)
-    else:
-        stmt = select(UseCase).where(UseCase.owner_id == current_user.id)
+    summary_query = select(
+        func.count(UseCase.id),
+        func.sum(case((UseCase.recommendation == Recommendation.pilot, 1), else_=0)),
+        func.sum(
+            case((UseCase.recommendation == Recommendation.incubate, 1), else_=0)
+        ),
+        func.sum(case((UseCase.recommendation == Recommendation.defer, 1), else_=0)),
+        func.sum(case((UseCase.recommendation.is_(None), 1), else_=0)),
+        func.avg(UseCase.total_score),
+    )
 
-    use_cases = session.exec(stmt).all()
+    if not current_user.is_superuser:
+        summary_query = summary_query.where(UseCase.owner_id == current_user.id)
 
-    total = len(use_cases)
-    pilot_count = sum(1 for uc in use_cases if uc.recommendation and uc.recommendation.value == "pilot")
-    incubate_count = sum(1 for uc in use_cases if uc.recommendation and uc.recommendation.value == "incubate")
-    defer_count = sum(1 for uc in use_cases if uc.recommendation and uc.recommendation.value == "defer")
-    unscored = sum(1 for uc in use_cases if uc.recommendation is None)
+    total, pilot, incubate, defer, unscored, average_score = session.exec(
+        summary_query
+    ).one()
 
-    scored = [uc for uc in use_cases if uc.total_score is not None]
-    avg_score = round(sum(uc.total_score for uc in scored) / len(scored), 2) if scored else None
-
-    return {
-        "total": total,
-        "pilot": pilot_count,
-        "incubate": incubate_count,
-        "defer": defer_count,
-        "unscored": unscored,
-        "average_score": avg_score,
-    }
+    rounded_average = round(average_score, 2) if average_score is not None else None
+    return UseCasesPortfolioSummary(
+        total=total or 0,
+        pilot=pilot or 0,
+        incubate=incubate or 0,
+        defer=defer or 0,
+        unscored=unscored or 0,
+        average_score=rounded_average,
+    )
 
 
 @router.get("/", response_model=UseCasesPublic)

@@ -12,19 +12,15 @@ from tests.utils.user import authentication_token_from_email
 from tests.utils.utils import get_superuser_token_headers
 
 
-@pytest.fixture(scope="session", autouse=True)
-def db() -> Generator[Session | None, None, None]:
-    try:
-        with Session(engine) as session:
-            init_db(session)
-            yield session
-            session.execute(delete(UseCase))
-            session.execute(delete(Item))
-            session.execute(delete(User))
-            session.commit()
-    except Exception:
-        # No database available; unit tests that don't require a DB can still run.
-        yield None
+@pytest.fixture(scope="session")
+def db() -> Generator[Session, None, None]:
+    with Session(engine) as session:
+        init_db(session)
+        yield session
+        session.execute(delete(UseCase))
+        session.execute(delete(Item))
+        session.execute(delete(User))
+        session.commit()
 
 
 @pytest.fixture(scope="module")
@@ -34,7 +30,9 @@ def client() -> Generator[TestClient, None, None]:
 
 
 @pytest.fixture(scope="module")
-def superuser_token_headers(client: TestClient) -> dict[str, str]:
+def superuser_token_headers(
+    client: TestClient, db: Session
+) -> dict[str, str]:
     return get_superuser_token_headers(client)
 
 

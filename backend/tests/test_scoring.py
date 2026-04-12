@@ -67,9 +67,28 @@ def test_missing_dimensions():
         strategic_fit_score=5,
     )
     result = score_use_case(uc)
-    # Should still produce a recommendation (incubate due to missing data)
-    assert result.recommendation in [Recommendation.incubate, Recommendation.pilot]
+    assert result.recommendation == Recommendation.incubate
     assert any("missing" in b.lower() for b in result.blockers)
+    assert "data_readiness" not in result.dimension_scores
+
+
+def test_risk_dimension_messaging_and_scores():
+    uc = make_use_case(
+        feasibility_score=4,
+        value_score=4,
+        data_readiness_score=4,
+        risk_score=5,
+        strategic_fit_score=4,
+    )
+    result = score_use_case(uc)
+    assert result.dimension_scores == {
+        "feasibility": 4.0,
+        "value": 4.0,
+        "data_readiness": 4.0,
+        "risk": 1.0,
+        "strategic_fit": 4.0,
+    }
+    assert any("High risk" in blocker for blocker in result.blockers)
 
 
 def test_all_missing():

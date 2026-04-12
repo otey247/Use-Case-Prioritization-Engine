@@ -38,6 +38,14 @@ import useCustomToast from "@/hooks/useCustomToast"
 import { handleError } from "@/utils"
 
 const scoreOptions = ["1", "2", "3", "4", "5"] as const
+const scoreFieldSchema = z.enum(scoreOptions).optional()
+const scoreValueMap = {
+  "1": 1,
+  "2": 2,
+  "3": 3,
+  "4": 4,
+  "5": 5,
+} as const
 
 const formSchema = z.object({
   title: z.string().min(1, { message: "Title is required" }),
@@ -51,11 +59,11 @@ const formSchema = z.object({
   known_dependencies: z.string().optional(),
   data_needed: z.string().optional(),
   timeline_urgency: z.string().optional(),
-  feasibility_score: z.string().optional(),
-  value_score: z.string().optional(),
-  data_readiness_score: z.string().optional(),
-  risk_score: z.string().optional(),
-  strategic_fit_score: z.string().optional(),
+  feasibility_score: scoreFieldSchema,
+  value_score: scoreFieldSchema,
+  data_readiness_score: scoreFieldSchema,
+  risk_score: scoreFieldSchema,
+  strategic_fit_score: scoreFieldSchema,
 })
 
 type FormData = z.infer<typeof formSchema>
@@ -104,6 +112,9 @@ const AddUseCase = () => {
   })
 
   const onSubmit = (data: FormData) => {
+    const toScore = (value?: keyof typeof scoreValueMap) =>
+      value ? scoreValueMap[value] : null
+
     const payload: UseCaseCreate = {
       title: data.title,
       business_problem: data.business_problem || null,
@@ -116,17 +127,11 @@ const AddUseCase = () => {
       known_dependencies: data.known_dependencies || null,
       data_needed: data.data_needed || null,
       timeline_urgency: data.timeline_urgency || null,
-      feasibility_score: data.feasibility_score
-        ? Number(data.feasibility_score)
-        : null,
-      value_score: data.value_score ? Number(data.value_score) : null,
-      data_readiness_score: data.data_readiness_score
-        ? Number(data.data_readiness_score)
-        : null,
-      risk_score: data.risk_score ? Number(data.risk_score) : null,
-      strategic_fit_score: data.strategic_fit_score
-        ? Number(data.strategic_fit_score)
-        : null,
+      feasibility_score: toScore(data.feasibility_score),
+      value_score: toScore(data.value_score),
+      data_readiness_score: toScore(data.data_readiness_score),
+      risk_score: toScore(data.risk_score),
+      strategic_fit_score: toScore(data.strategic_fit_score),
     }
     mutation.mutate(payload)
   }

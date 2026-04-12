@@ -5,7 +5,7 @@ import { Suspense } from "react"
 
 import { UseCasesService } from "@/client"
 import { DataTable } from "@/components/Common/DataTable"
-import PendingItems from "@/components/Pending/PendingItems"
+import PendingUseCases from "@/components/Pending/PendingUseCases"
 import AddUseCase from "@/components/UseCases/AddUseCase"
 import { columns } from "@/components/UseCases/columns"
 
@@ -49,7 +49,7 @@ function UseCasesTableContent() {
 
 function UseCasesTable() {
   return (
-    <Suspense fallback={<PendingItems />}>
+    <Suspense fallback={<PendingUseCases />}>
       <UseCasesTableContent />
     </Suspense>
   )

@@ -239,7 +239,7 @@ export class UseCasesService {
     /**
      * Portfolio Summary
      * Get portfolio summary statistics.
-     * @returns unknown Successful Response
+     * @returns UseCasesPortfolioSummary Successful Response
      * @throws ApiError
      */
     public static portfolioSummary(): CancelablePromise<UseCasesPortfolioSummaryResponse> {

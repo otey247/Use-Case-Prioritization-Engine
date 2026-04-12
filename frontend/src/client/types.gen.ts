@@ -123,6 +123,15 @@ export type UseCaseScoreResult = {
     next_actions: Array<(string)>;
 };
 
+export type UseCasesPortfolioSummary = {
+    total: number;
+    pilot: number;
+    incubate: number;
+    defer: number;
+    unscored: number;
+    average_score?: (number | null);
+};
+
 export type UseCasesPublic = {
     data: Array<UseCasePublic>;
     count: number;
@@ -265,9 +274,7 @@ export type PrivateCreateUserData = {
 
 export type PrivateCreateUserResponse = (UserPublic);
 
-export type UseCasesPortfolioSummaryResponse = ({
-    [key: string]: unknown;
-});
+export type UseCasesPortfolioSummaryResponse = (UseCasesPortfolioSummary);
 
 export type UseCasesReadUseCasesData = {
     limit?: number;

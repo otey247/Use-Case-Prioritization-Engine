@@ -74,6 +74,17 @@ def score_use_case(use_case: UseCase) -> UseCaseScoreResult:
     for dim, val in provided.items():
         label = dim.replace("_", " ")
         effective = adjusted[dim]
+        if dim == "risk":
+            if effective >= 4.0:
+                strengths.append(
+                    f"Low risk (raw score: {val}/5, adjusted: {effective:.1f}/5)"
+                )
+            elif effective <= 2.0:
+                blockers.append(
+                    f"High risk (raw score: {val}/5, adjusted: {effective:.1f}/5)"
+                )
+                next_actions.append("Mitigate key risks before re-scoring")
+            continue
         if effective >= 4.0:
             strengths.append(f"Strong {label} (score: {val}/5)")
         elif effective <= 2.0:
@@ -108,7 +119,7 @@ def score_use_case(use_case: UseCase) -> UseCaseScoreResult:
         total_score=round(total, 2),
         recommendation=recommendation,
         rationale=rationale,
-        dimension_scores={k: adjusted.get(k, 0.0) for k in WEIGHTS},
+        dimension_scores=adjusted,
         blockers=blockers,
         strengths=strengths,
         next_actions=next_actions,

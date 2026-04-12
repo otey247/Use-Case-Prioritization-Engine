@@ -1034,6 +1034,45 @@ export const UseCaseUpdateSchema = {
     title: 'UseCaseUpdate'
 } as const;
 
+export const UseCasesPortfolioSummarySchema = {
+    properties: {
+        total: {
+            type: 'integer',
+            title: 'Total'
+        },
+        pilot: {
+            type: 'integer',
+            title: 'Pilot'
+        },
+        incubate: {
+            type: 'integer',
+            title: 'Incubate'
+        },
+        defer: {
+            type: 'integer',
+            title: 'Defer'
+        },
+        unscored: {
+            type: 'integer',
+            title: 'Unscored'
+        },
+        average_score: {
+            anyOf: [
+                {
+                    type: 'number'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Average Score'
+        }
+    },
+    type: 'object',
+    required: ['total', 'pilot', 'incubate', 'defer', 'unscored'],
+    title: 'UseCasesPortfolioSummary'
+} as const;
+
 export const UseCasesPublicSchema = {
     properties: {
         data: {

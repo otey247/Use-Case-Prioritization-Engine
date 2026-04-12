@@ -229,6 +229,15 @@ class UseCasesPublic(SQLModel):
     count: int
 
 
+class UseCasesPortfolioSummary(SQLModel):
+    total: int
+    pilot: int
+    incubate: int
+    defer: int
+    unscored: int
+    average_score: float | None = None
+
+
 class UseCaseScoreResult(SQLModel):
     use_case_id: uuid.UUID
     total_score: float
