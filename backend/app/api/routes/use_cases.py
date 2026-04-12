@@ -1,4 +1,5 @@
 import uuid
+from datetime import datetime, timezone
 from typing import Any
 
 from fastapi import APIRouter, HTTPException
@@ -157,7 +158,6 @@ def score_use_case_endpoint(
     use_case.score_rationale = result.rationale
     if use_case.status == UseCaseStatus.draft:
         use_case.status = UseCaseStatus.submitted
-    from datetime import datetime, timezone
     use_case.updated_at = datetime.now(timezone.utc)
     session.add(use_case)
     session.commit()

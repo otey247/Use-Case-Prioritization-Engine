@@ -1,4 +1,5 @@
 import uuid
+from datetime import datetime, timezone
 from typing import Any
 
 from sqlmodel import Session, select
@@ -77,7 +78,6 @@ def create_use_case(*, session: Session, use_case_in: UseCaseCreate, owner_id: u
 
 
 def update_use_case(*, session: Session, db_use_case: UseCase, use_case_in: UseCaseUpdate) -> UseCase:
-    from datetime import datetime, timezone
     use_case_data = use_case_in.model_dump(exclude_unset=True)
     db_use_case.sqlmodel_update(use_case_data)
     db_use_case.updated_at = datetime.now(timezone.utc)

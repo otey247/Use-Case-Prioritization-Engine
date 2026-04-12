@@ -72,16 +72,17 @@ def score_use_case(use_case: UseCase) -> UseCaseScoreResult:
     next_actions = []
 
     for dim, val in provided.items():
+        label = dim.replace("_", " ")
         effective = adjusted[dim]
         if effective >= 4.0:
-            strengths.append(f"Strong {dim.replace('_', ' ')} (score: {val}/5)")
+            strengths.append(f"Strong {label} (score: {val}/5)")
         elif effective <= 2.0:
-            label = dim.replace("_", " ")
             blockers.append(f"Weak {label} (score: {val}/5)")
             next_actions.append(f"Improve {label} before re-scoring")
 
     if missing:
-        blockers.append(f"Missing evaluation data: {', '.join(m.replace('_',' ') for m in missing)}")
+        missing_labels = ", ".join(m.replace("_", " ") for m in missing)
+        blockers.append(f"Missing evaluation data: {missing_labels}")
         next_actions.append("Complete all evaluation dimensions for a full score")
 
     if recommendation == Recommendation.pilot:
